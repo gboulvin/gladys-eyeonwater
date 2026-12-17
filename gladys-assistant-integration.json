@@ -4,176 +4,306 @@
   "name": "EyeOnWater",
   "description": {
     "en": "EyeOnWater (Badger Meter) smart water meters: consumption and meter reading",
-    "fr": "Intégration EyeOnWater pour Gladys Assistant.",
-    "de": "EyeOnWater-Integration für Gladys Assistant.",
-    "es": "Integración de EyeOnWater para Gladys Assistant."
+    "fr": "Compteurs d'eau connectés EyeOnWater : relevé et consommation d'eau",
+    "de": "EyeOnWater-Wasserzähler: Zählerstand und Wasserverbrauch in Gladys",
+    "es": "Contadores de agua EyeOnWater: lectura y consumo de agua en Gladys"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-eyeonwater:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-eyeonwater/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with the account you use on the EyeOnWater portal. Your meters are read from the cloud.",
+        "fr": "Connectez-vous avec le compte du portail EyeOnWater. Vos compteurs sont lus dans le cloud.",
+        "de": "Melden Sie sich mit Ihrem EyeOnWater-Konto an. Ihre Zähler werden aus der Cloud gelesen.",
+        "es": "Inicie sesión con su cuenta del portal EyeOnWater. Sus contadores se leen desde la nube."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://github.com/kdeyev/eyeonwater",
+          "label": {
+            "en": "Home Assistant integration (reference)",
+            "fr": "Intégration Home Assistant (référence)",
+            "de": "Home-Assistant-Integration (Referenz)",
+            "es": "Integración de Home Assistant (referencia)"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
+      "key": "hostname",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
+      "label": {
+        "en": "Portal",
+        "fr": "Portail",
+        "de": "Portal",
+        "es": "Portal"
+      },
+      "required": true,
+      "default": "eyeonwater.com",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "eyeonwater.com",
+          "label": {
+            "en": "eyeonwater.com (United States)",
+            "fr": "eyeonwater.com (États-Unis)",
+            "de": "eyeonwater.com (USA)",
+            "es": "eyeonwater.com (Estados Unidos)"
+          }
+        },
+        {
+          "value": "eyeonwater.ca",
+          "label": {
+            "en": "eyeonwater.ca (Canada)",
+            "fr": "eyeonwater.ca (Canada)",
+            "de": "eyeonwater.ca (Kanada)",
+            "es": "eyeonwater.ca (Canadá)"
+          }
+        }
       ]
+    },
+    {
+      "key": "username",
+      "type": "text",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
+      },
+      "placeholder": {
+        "en": "name@example.com",
+        "fr": "nom@exemple.fr",
+        "de": "name@beispiel.de",
+        "es": "nombre@ejemplo.es"
+      },
+      "required": true
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds. Meters report about once an hour.",
+        "fr": "Fréquence de lecture du cloud, en secondes. Les compteurs remontent environ une fois par heure.",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden. Zähler melden etwa stündlich.",
+        "es": "Frecuencia de lectura de la nube, en segundos. Los contadores informan cada hora aproximadamente."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 3600,
+      "min": 900,
+      "max": 86400
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 60
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "reading_updated",
+      "label": {
+        "en": "Meter reading changed",
+        "fr": "Relevé du compteur modifié",
+        "de": "Zählerstand geändert",
+        "es": "Lectura del contador cambiada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A water meter reported a new reading (water was used).",
+        "fr": "Un compteur d'eau a remonté un nouveau relevé (de l'eau a été utilisée).",
+        "de": "Ein Wasserzähler hat einen neuen Stand gemeldet (Wasser wurde verbraucht).",
+        "es": "Un contador de agua informó una nueva lectura (se usó agua)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Meter",
+            "fr": "Compteur",
+            "de": "Zähler",
+            "es": "Contador"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "reading",
+          "type": "number",
+          "label": {
+            "en": "Reading (m³)",
+            "fr": "Relevé (m³)",
+            "de": "Zählerstand (m³)",
+            "es": "Lectura (m³)"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "delta",
+          "type": "number",
+          "label": {
+            "en": "Used since last reading (m³)",
+            "fr": "Consommé depuis le dernier relevé (m³)",
+            "de": "Verbrauch seit letztem Stand (m³)",
+            "es": "Consumo desde la última lectura (m³)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "sync_failed",
+      "label": {
+        "en": "EyeOnWater unreachable",
+        "fr": "EyeOnWater injoignable",
+        "de": "EyeOnWater nicht erreichbar",
+        "es": "EyeOnWater inaccesible"
+      },
+      "description": {
+        "en": "Reading the meters failed: login refused or service error.",
+        "fr": "La lecture des compteurs a échoué : connexion refusée ou erreur du service.",
+        "de": "Das Lesen der Zähler schlug fehl: Anmeldung abgelehnt oder Dienstfehler.",
+        "es": "Falló la lectura de los contadores: acceso rechazado o error del servicio."
+      },
+      "fields": [
+        {
+          "key": "reason",
+          "type": "select",
+          "label": {
+            "en": "Cause",
+            "fr": "Cause",
+            "de": "Ursache",
+            "es": "Causa"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "credentials",
+              "label": {
+                "en": "Login refused",
+                "fr": "Connexion refusée",
+                "de": "Anmeldung abgelehnt",
+                "es": "Acceso rechazado"
+              }
+            },
+            {
+              "value": "service",
+              "label": {
+                "en": "Service error",
+                "fr": "Erreur du service",
+                "de": "Dienstfehler",
+                "es": "Error del servicio"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "reason",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Cause",
+            "fr": "Cause",
+            "de": "Ursache",
+            "es": "Causa"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_readings",
+      "label": {
+        "en": "Refresh the water readings",
+        "fr": "Actualiser les relevés d'eau",
+        "de": "Wasserwerte aktualisieren",
+        "es": "Actualizar las lecturas de agua"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the meters from EyeOnWater now.",
+        "fr": "Lit les compteurs sur EyeOnWater maintenant.",
+        "de": "Liest die Zähler jetzt bei EyeOnWater aus.",
+        "es": "Lee los contadores de EyeOnWater ahora."
+      },
+      "timeout_seconds": 60,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "meters",
+          "type": "number",
+          "label": {
+            "en": "Meters found",
+            "fr": "Compteurs trouvés",
+            "de": "Gefundene Zähler",
+            "es": "Contadores encontrados"
+          }
+        },
+        {
+          "key": "reading",
+          "type": "number",
+          "label": {
+            "en": "First meter reading (m³)",
+            "fr": "Relevé du premier compteur (m³)",
+            "de": "Stand des ersten Zählers (m³)",
+            "es": "Lectura del primer contador (m³)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "water_meters",
+      "label": {
+        "en": "Water meters",
+        "fr": "Compteurs d'eau",
+        "de": "Wasserzähler",
+        "es": "Contadores de agua"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Meter readings, connection state and a refresh button.",
+        "fr": "Relevés des compteurs, état de la connexion et bouton d'actualisation.",
+        "de": "Zählerstände, Verbindungsstatus und Aktualisierungsknopf.",
+        "es": "Lecturas, estado de la conexión y botón de actualización."
+      },
+      "icon": "droplet",
+      "action_timeout_seconds": 60
     }
-  ]
+  ],
+  "countries": ["US", "CA"]
 }

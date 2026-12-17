@@ -13,5 +13,16 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the EyeOnWater integration, created from the Gladys JavaScript template.
+- Water meters read from the EyeOnWater cloud (US and Canada), with the meter reading in cubic meters.
+- Scene triggers `reading_updated` and `sync_failed`, scene action `refresh_readings`, dashboard widget `water_meters`.
+- Connection test action, descriptions and texts in English, French, German and Spanish, cover image.
+
+### Changed
+
+- `@gladysassistant/integration-sdk` checked: `0.16.1` is already the latest version.
+
+### Removed
+
+- The template demo devices (weather station, plug, light, switch, motion sensor, camera) and `src/weather.js`.
 
 [Unreleased]: https://github.com/gboulvin/gladys-eyeonwater/commits/main
