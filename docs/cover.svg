@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b6fb8"/>
+      <stop offset="1" stop-color="#074a80"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <path d="M0 440 Q100 410 200 440 T400 440 T600 440 T800 440 V534 H0Z" fill="#1d93d8" opacity="0.5"/>
+  <path d="M0 480 Q100 450 200 480 T400 480 T600 480 T800 480 V534 H0Z" fill="#35b0ef" opacity="0.5"/>
+  <!-- water drop -->
+  <path d="M400 70 C400 70 320 160 320 215 A80 80 0 0 0 480 215 C480 160 400 70 400 70Z" fill="#e8f6ff"/>
+  <path d="M365 215 A35 35 0 0 0 400 250" fill="none" stroke="#0b6fb8" stroke-width="8" stroke-linecap="round"/>
+  <!-- meter dial -->
+  <rect x="300" y="300" width="200" height="56" rx="10" fill="#052f52"/>
+  <g font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" font-size="40" fill="#e8f6ff" text-anchor="middle">
+    <text x="330" y="342">0</text><text x="365" y="342">4</text><text x="400" y="342">2</text><text x="435" y="342">7</text><text x="470" y="342" fill="#35b0ef">1</text>
+  </g>
+  <text x="400" y="420" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" font-size="64" fill="#ffffff" text-anchor="middle">EyeOnWater</text>
+</svg>
